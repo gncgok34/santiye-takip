@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Şantiye Takip Masaüstü</title>
+<link rel="manifest" href="uygulama.webmanifest">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Şantiye Takip"><meta name="theme-color" content="#0f4670">
+<link rel="apple-touch-icon" href="../simge-180.png"><link rel="icon" sizes="192x192" href="../simge-192.png"><link rel="icon" sizes="512x512" href="../simge-512.png">
+<style>html,body{margin:0;height:100%;background:#eceff4;font:17px -apple-system,Roboto,sans-serif;color:#1c2a33}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#0f4670}main{text-align:center;padding:18vh 24px 0}img{width:180px;border-radius:32px}button{display:none;font:inherit;font-weight:700;background:#0f4670;color:#fff;border:2px solid #fff;border-radius:10px;padding:12px 18px;cursor:pointer;position:fixed;right:24px;bottom:24px;z-index:2;box-shadow:0 3px 14px #0005}</style></head>
+<body><main><img src="../simge-512.png" alt="Vahyeddin Şengel İnşaat"><p id="y">Açılıyor…</p></main>
+<button id="kur">Bilgisayara kur</button>
+<script>
+// Ekrem Bey'in masaüstü girişi. Kişisel anahtar # işaretinden sonra gelir, sunucuya gitmez; kurulu uygulama yeniden açılınca bulunsun diye yalnız bu bilgisayarda saklanır
+const y=document.getElementById('y'),uygun=/^k=[\w-]{60,90}$/;let a=location.hash.slice(1);
+try{if(uygun.test(a))localStorage.setItem('santiye_masaustu',a);else a=localStorage.getItem('santiye_masaustu')||''}catch{}
+if(uygun.test(a)){const f=document.createElement('iframe');f.title='Şantiye Takip';f.src="https://script.google.com/macros/s/AKfycbwk9y1ag_n5pJkBNCLWLXMFnpC_T75asOJNNxdxT-nZdPHM1VsnOkUOH5ls5udW8062Dw/exec?"+a;document.body.append(f)}
+else y.textContent='Bu uygulama size özel linkle açılır. Size gönderilen linke bir kez basın.';
+const k=document.getElementById('kur');let kurucu;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();kurucu=e;k.style.display='block'});
+k.onclick=()=>{kurucu?.prompt();k.style.display='none'};
+addEventListener('appinstalled',()=>k.style.display='none');
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
