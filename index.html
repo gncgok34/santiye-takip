@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Şantiye Takip</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Şantiye Takip"><meta name="theme-color" content="#0f4670">
+<link rel="apple-touch-icon" href="simge-180.png"><link rel="icon" sizes="192x192" href="simge-192.png"><link rel="icon" sizes="512x512" href="simge-512.png">
+<style>html,body{margin:0;height:100%;background:#eceff4;font:17px -apple-system,Roboto,sans-serif;color:#1c2a33}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top);box-sizing:border-box;background:#0f4670}main{text-align:center;padding:18vh 24px 0}img{width:180px;border-radius:32px}</style></head>
+<body><main><img src="simge-512.png" alt="Vahyeddin Şengel İnşaat"><p id="y">Açılıyor…</p></main>
+<script>
+// Kişisel anahtar # işaretinden sonra durur; bu sayfanın sunucusuna hiç gönderilmez
+const a=location.hash.slice(1),y=document.getElementById('y');
+if(/^[km]=[\w-]{60,90}$/.test(a)){const f=document.createElement('iframe');f.title='Şantiye Takip';f.src="https://script.google.com/macros/s/AKfycbwk9y1ag_n5pJkBNCLWLXMFnpC_T75asOJNNxdxT-nZdPHM1VsnOkUOH5ls5udW8062Dw/exec?"+a;document.body.append(f)}
+else y.textContent='Bu uygulama size özel linkle açılır. Linkinizi firmanızdan isteyin.';
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
